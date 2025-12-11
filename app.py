@@ -346,6 +346,7 @@ def perfil():
             if foto:
                 caminho_completo = os.path.join(app.config['UPLOAD_FOLDER'], nome_foto)
                 foto.save(caminho_completo)
+                session['foto'] = nome_foto
             flash("Dados alterados com sucesso!")
         else:
             flash("Erro ao alterar os dados!")
