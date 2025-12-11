@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="novasenha">
+    <div id="cadastro">
+        
+        <form class="form-cadastro" action="/usuario/novasenha" method="POST">
+            <h2>Altere a sua senha</h2>
+            <p>É obrigatório!!</p>
+            <label>Senha: </label>
+            <input type="password" name="senha" required>
+            <label>Confirme a nova senha: </label>
+            <input type="password" name="confirmacao" required>
+            <button type="submit">Cadastrar nova senha</button>
+            <a href="/">
+                <button type="button">Cancelar</button>
+            </a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

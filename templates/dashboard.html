@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div id="dashboard">
+    <h2>Dashboard Administrador(a)</h2>
+    <div id="dados">
+        <p>Total de postagens: {{ total_posts[0] if total_posts else 0 }}</p>
+        <p>Total de usuários ativos: {{ total_usuarios[0] if total_usuarios else 0}}</p>
+
+    </div>
+    <div id="info">
+        <div class="col-info">
+            <h3>Usuários</h3>
+            <table>
+                <tr>
+                    <th>Ações</th>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>User</th>
+                    <th>Senha</th>
+                    <th>Data de cadastro</th>
+                    <th>Status</th>
+                </tr>
+                {% for u in usuarios %}
+                <tr {% if u.ativo==0 %} style="text-decoration: line-through;" {% endif %}>
+                    <td>
+                        <a href="/usuario/excluir/{{u.idUsuario}}">Excluir</a>
+                    </td>
+                    <td>{{u.idUsuario}}</td>
+                    <td>{{u.nome}}</td>
+                    <td>{{u.user}}</td>
+                    <td>
+                        <a href="/usuario/reset/{{ u.idUsuario }}">
+                            <button>Resetar senha</button>
+                    </td>
+                    <td>{{u.dataCadastro.strftime("%d/%m/%y")}}</td>
+                    <td>
+                        <a href="/usuario/status/{{u.idUsuario}}"><button>{{ "Banir" if u.ativo else
+                                "Reativar"}}</button></a>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">Nenhum usuário cadastrado!</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        </div>
+        <div class="col-info">
+            <h3>Posts</h3>
+            {% for p in posts %}
+            <p><a href="/excluirpost/{{p.idPost}}" onclick="return confirm('Deseja realmente excluir?')"><button>❌
+                    </button></a>
+                {{ p.idPost }} - {{ p.titulo }} - {{ p.conteudo | truncate(30) }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

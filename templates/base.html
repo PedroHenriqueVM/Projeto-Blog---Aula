@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog - SPFC</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link rel="icon" href="/static/img/logoSPFC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="/static/img/logoSPFC.png">
+            <h1>Blog SPFC</h1>
+        </div>
+        <nav>
+
+            {% if 'user' in session or 'admin' in session %}
+                <a href="/"><button>Home</button></a>
+                {% if 'admin' in session %}
+                <a href="/dashboard"><button>Área do ADM</button></a>
+                {% endif %}
+                <a href="/perfil"><button>Perfil</button></a>
+                <a href="/logout"><button>Logout</button></a>
+            {% else %}
+                <a href="/login"><button>Login</button></a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+    <footer>
+        <p>Meu Blog - Feito com Flask</p>
+    </footer>
+    <script src="../static/script.js"></script>
+</body>
+
+</html>
